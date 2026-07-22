@@ -1,0 +1,199 @@
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    margin:0;
+    padding:0;
+    font-family:"Noto Sans JP",sans-serif;
+    overflow-x:hidden;
+}
+
+body{
+    background:#fff;
+}
+
+.desktop{
+    width:100%;
+    min-height:100vh;
+}
+
+/* ==========================
+   ヘッダー
+========================== */
+
+.header{
+    width:100%;
+    background:#eafbff;
+}
+
+.header-inner{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:32px 34px;
+}
+
+.header h1{
+    margin:0;
+    font-size:40px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+/* ==========================
+   ハンバーガー
+========================== */
+
+.hamburger{
+    width:75px;
+    height:80px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    padding:0;
+}
+
+.hamburger span{
+    display:block;
+    width:75px;
+    height:3px;
+    background:#000;
+    margin:22px 0;
+}
+
+/* ==========================
+   メイン画像
+========================== */
+
+.main-image{
+    width:min(81%,1167px);
+    margin:115px auto 0;
+}
+
+.main-image img{
+    width:100%;
+    display:block;
+    height:auto;
+}
+
+/* ==========================
+   説明
+========================== */
+
+.intro{
+    width:min(81%,1167px);
+    margin:70px auto 0;
+}
+
+.intro p{
+    margin:0;
+    font-size:40px;
+    line-height:1.8;
+}
+
+/* ==========================
+   ボタン
+========================== */
+
+.buttons{
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+    background:#ebfbff;
+    margin-top:120px;
+    padding:50px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:40px;
+}
+
+.buttons a{
+    width:min(700px,90%);
+    min-height:120px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:#abeeff;
+    border:1px solid #000;
+    color:#000;
+    text-decoration:none;
+    font-size:clamp(24px,3vw,42px);
+    font-weight:500;
+    white-space:nowrap;
+    text-align:center;
+    transition:.2s;
+}
+
+.buttons a:hover{
+    background:#8ddfff;
+}
+
+/* ==========================
+   メニュー
+========================== */
+
+.menu{
+    position:fixed;
+    top:0;
+    right:-450px;
+    width:450px;
+    max-width:80%;
+    height:100vh;
+    background:#ebfbff;
+    padding:100px 40px;
+    transition:right .3s ease;
+    z-index:100;
+}
+
+.menu.active{
+    right:0;
+}
+
+.menu nav a{
+    display:block;
+    margin-bottom:60px;
+    font-size:35px;
+    font-weight:bold;
+    color:#000;
+    text-decoration:none;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    border:none;
+    background:none;
+    font-size:50px;
+    cursor:pointer;
+}
+
+@media (max-width:900px){
+    .header-inner{padding:20px;}
+    .header h1{font-size:28px;}
+    .hamburger{width:50px;height:60px;}
+    .hamburger span{width:50px;margin:14px 0;}
+    .main-image{width:92%;margin-top:70px;}
+    .intro{width:92%;}
+    .intro p{font-size:28px;}
+    .buttons{margin-top:70px;}
+    .buttons a{width:90%;min-height:100px;font-size:32px;}
+    .menu{width:80%;right:-80%;}
+}
+
+@media (max-width:600px){
+    .header-inner{padding:16px;}
+    .header h1{font-size:22px;}
+    .main-image{margin-top:40px;}
+    .intro{margin-top:30px;}
+    .intro p{font-size:18px;line-height:1.9;}
+    .buttons{margin-top:50px;padding:30px 15px;gap:20px;}
+    .buttons a{width:100%;min-height:70px;font-size:22px;}
+    .menu nav a{font-size:24px;}
+}
